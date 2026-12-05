@@ -1,0 +1,10 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+    namespace 'ie.cataphract.tracker'
+    compileSdk 35
+    defaultConfig { applicationId 'ie.cataphract.tracker'; minSdk 30; targetSdk 34; versionCode 133; versionName '1.2-rc9-compact-export' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    sourceSets { main.java.srcDir '../shared/src/main/java' }
+}
+dependencies { implementation 'androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1'; implementation 'androidx.health:health-services-client:1.0.0'; implementation 'com.google.android.gms:play-services-wearable:19.0.0'; implementation 'com.google.guava:guava:33.3.1-android' }

@@ -1,0 +1,8 @@
+<resources>
+  <string name="glass_style_label">Glass style</string>
+  <string name="glass_style_0">Subtle Liquid Glass</string>
+  <string name="glass_style_1">Strong Liquid Glass</string>
+  <string name="glass_style_2">Tactical Hybrid</string>
+  <string name="glass_style_3">Liquid Mecha Hybrid</string>
+  <string name="glass_style_4">Neon Phoenix</string>
+</resources>

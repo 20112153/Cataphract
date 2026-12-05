@@ -1,0 +1,9 @@
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+  <Scene backgroundColor="#000000">
+    <PartText x="55" y="90" width="340" height="42"><Text><Font family="SYNC_TO_DEVICE" size="24" color="#74E0AE">CATAPHRACT</Font></Text></PartText>
+    <DigitalClock x="35" y="141" width="380" height="125"><TimeText x="0" y="0" width="380" height="125" format="hh:mm" hourFormat="24"><Font family="SYNC_TO_DEVICE" size="100" color="#FFFFFF"/></TimeText></DigitalClock>
+    <PartText x="60" y="280" width="330" height="42"><Text><Font family="SYNC_TO_DEVICE" size="27" color="#74E0AE"><Template>BAT %d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text></PartText>
+    <PartText x="60" y="328" width="330" height="42"><Text><Font family="SYNC_TO_DEVICE" size="27" color="#74E0AE"><Template>%d STEPS<Parameter expression="[STEP_COUNT]"/></Template></Font></Text></PartText>
+  </Scene>
+</WatchFace>

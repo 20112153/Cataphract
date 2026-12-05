@@ -1,0 +1,823 @@
+<WatchFace width="466" height="466">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <UserConfigurations>
+    <ListConfiguration id="glass_style" displayName="glass_style_label" screenReaderText="glass_style_label" defaultValue="3" icon="glass_icon_3">
+      <ListOption id="0" displayName="glass_style_0" screenReaderText="glass_style_0" icon="glass_icon_0" complicationSlotIds="1 2 3 4 5" />
+      <ListOption id="1" displayName="glass_style_1" screenReaderText="glass_style_1" icon="glass_icon_1" complicationSlotIds="1 2 3 4 5" />
+      <ListOption id="2" displayName="glass_style_2" screenReaderText="glass_style_2" icon="glass_icon_2" complicationSlotIds="1 2 3 4 5" />
+      <ListOption id="3" displayName="glass_style_3" screenReaderText="glass_style_3" icon="glass_icon_3" complicationSlotIds="1 2 3 4 5" />
+      <ListOption complicationSlotIds="4 5 6 7 8" icon="glass_icon_4" displayName="glass_style_4" id="4" screenReaderText="glass_style_4" />
+    </ListConfiguration>
+    <ListConfiguration id="swirl_mode" displayName="swirl_mode_label" screenReaderText="swirl_mode_label" defaultValue="1">
+      <ListOption id="0" displayName="swirl_mode_0" screenReaderText="swirl_mode_0" />
+      <ListOption id="1" displayName="swirl_mode_1" screenReaderText="swirl_mode_1" />
+      <ListOption id="2" displayName="swirl_mode_2" screenReaderText="swirl_mode_2" />
+    </ListConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#000000">
+    <ListConfiguration id="glass_style">
+      <ListOption id="0">
+        <PartImage x="0" y="0" width="466" height="466">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="glass_0" />
+        </PartImage>
+      </ListOption>
+      <ListOption id="1">
+        <PartImage x="0" y="0" width="466" height="466">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="glass_1" />
+        </PartImage>
+      </ListOption>
+      <ListOption id="2">
+        <PartImage x="0" y="0" width="466" height="466">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="glass_2" />
+        </PartImage>
+      </ListOption>
+      <ListOption id="3">
+        <PartImage x="0" y="0" width="466" height="466">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="glass_3" />
+        </PartImage>
+      </ListOption>
+      <ListOption id="4">
+        <PartImage x="0" y="0" width="466" height="466">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Image resource="glass_4" />
+        </PartImage>
+      </ListOption>
+    </ListConfiguration>
+    <ListConfiguration id="swirl_mode">
+      <ListOption id="0">
+        <PartImage x="0" y="0" width="1" height="1" alpha="0">
+          <Image resource="swirl_light" />
+        </PartImage>
+      </ListOption>
+      <ListOption id="1">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartAnimatedImage y="0" alpha="135" width="466" height="466" x="0">
+              <Variant value="0" target="alpha" mode="AMBIENT" />
+              <AnimationController beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" play="ON_VISIBLE" resumePlayBack="TRUE" repeat="TRUE" />
+              <AnimatedImage thumbnail="neon_motion_0000" format="WEBP" resource="classic_motion" />
+              <Thumbnail resource="neon_motion_0000" />
+            </PartAnimatedImage>
+          </Compare>
+        </Condition>
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartAnimatedImage y="0" alpha="220" width="466" height="466" x="0">
+              <Variant value="0" target="alpha" mode="AMBIENT" />
+              <AnimationController beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" play="ON_VISIBLE" resumePlayBack="TRUE" repeat="TRUE" />
+              <AnimatedImage thumbnail="reference_motion_thumb" format="WEBP" resource="reference_motion" />
+              <Thumbnail resource="reference_motion_thumb" />
+            </PartAnimatedImage>
+          </Compare>
+        </Condition>
+      </ListOption>
+      <ListOption id="2">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartAnimatedImage y="0" alpha="230" width="466" height="466" x="0">
+              <Variant value="0" target="alpha" mode="AMBIENT" />
+              <AnimationController beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" play="ON_VISIBLE" resumePlayBack="TRUE" repeat="TRUE" />
+              <AnimatedImage thumbnail="neon_motion_0000" format="WEBP" resource="classic_motion" />
+              <Thumbnail resource="neon_motion_0000" />
+            </PartAnimatedImage>
+          </Compare>
+        </Condition>
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartAnimatedImage y="0" alpha="255" width="466" height="466" x="0">
+              <Variant value="0" target="alpha" mode="AMBIENT" />
+              <AnimationController beforePlaying="FIRST_FRAME" afterPlaying="FIRST_FRAME" play="ON_VISIBLE" resumePlayBack="TRUE" repeat="TRUE" />
+              <AnimatedImage thumbnail="reference_motion_thumb" format="WEBP" resource="reference_motion" />
+              <Thumbnail resource="reference_motion_thumb" />
+            </PartAnimatedImage>
+          </Compare>
+        </Condition>
+      </ListOption>
+    </ListConfiguration>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartDraw x="0" y="0" width="466" height="466">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Arc centerX="233" centerY="233" width="440" height="440" startAngle="225" endAngle="225" direction="CLOCKWISE">
+            <Transform target="endAngle" value="(225+270*min(1,max(0,[HEART_RATE]/200.0)))%360" />
+            <Stroke color="#74E0AE" thickness="4" cap="ROUND" />
+          </Arc>
+        </PartDraw>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="118" y="26" width="230" height="23">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="17" color="#74E0AE" weight="BOLD">CATAPHRACT</Font>
+          </Text>
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <DigitalClock x="128" y="49" width="210" height="34">
+          <TimeText x="0" y="0" width="210" height="34" format="hh:mm" hourFormat="24">
+            <Font family="SYNC_TO_DEVICE" size="31" color="#D7C5EC" />
+          </TimeText>
+        </DigitalClock>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="120" y="83" width="226" height="22">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="19" color="#B87CFF" weight="BOLD">HEART RATE</Font>
+          </Text>
+        </PartText>
+      </Compare>
+    </Condition>
+    <ComplicationSlot x="45" y="105" width="338" height="148" slotId="5" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="338" height="148" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.HeartSource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="38" y="0" width="300" height="60">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255" />
+              <Text>
+                <Font family="SYNC_TO_DEVICE" size="66" color="#74E0AE" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="0" y="111" width="100" height="37">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255" />
+              <Text>
+                <Font family="SYNC_TO_DEVICE" size="36" color="#FFFFFF" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="38" y="0" width="300" height="60">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255" />
+              <Text>
+                <Font family="SYNC_TO_DEVICE" size="66" color="#7A8580">--</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="0" y="111" width="100" height="37">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255" />
+              <Text>
+                <Font family="SYNC_TO_DEVICE" size="36" color="#FFFFFF">--</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="83" y="105" width="300" height="60">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="66" color="#74E0AE" weight="BOLD">
+              <Template>%s<Parameter expression="[HEART_RATE] &gt; 0 ? numberFormat(&quot;0&quot;,[HEART_RATE]) : &quot;--&quot;" /></Template>
+            </Font>
+          </Text>
+          <Launch target="HEALTH_HEART_RATE" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="75" y="165" width="316" height="21">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="18" color="#B87CFF" weight="BOLD">
+              <Template>%s<Parameter expression="[HEART_RATE] &lt;= 0 ? &quot;BPM / LAST LOGGED&quot; : ([HEART_RATE] &lt; 100 ? &quot;BPM / BELOW Z1&quot; : ([HEART_RATE] &lt; 120 ? &quot;BPM / Z1 EST&quot; : ([HEART_RATE] &lt; 140 ? &quot;BPM / Z2 EST&quot; : ([HEART_RATE] &lt; 160 ? &quot;BPM / Z3 EST&quot; : ([HEART_RATE] &lt; 180 ? &quot;BPM / Z4 EST&quot; : &quot;BPM / Z5 EST&quot;)))))" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Compare>
+    </Condition>
+    <ComplicationSlot x="52" y="187" width="362" height="31" slotId="1" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="362" height="31" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.RecoverySource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="3" y="0" width="146" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#C4D6CC" weight="BOLD">RECOVERY</Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="0" width="209" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#74E0AE" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="3" y="0" width="146" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#C4D6CC" weight="BOLD">RECOVERY</Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="0" width="209" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#7A8580" weight="BOLD">NO DATA</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="320" y="174" width="111" height="34" slotId="6" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="111" height="34" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.RecoverySource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="43" y="2" width="65" height="30">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="43" y="2" width="65" height="30">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF" weight="BOLD">--</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="52" y="220" width="362" height="31" slotId="2" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="362" height="31" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.FatigueSource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="3" y="0" width="146" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#C4D6CC" weight="BOLD">FATIGUE</Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="0" width="209" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#CBA4FF" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="3" y="0" width="146" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#C4D6CC" weight="BOLD">FATIGUE</Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="0" width="209" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#7A8580" weight="BOLD">NO DATA</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="320" y="211" width="111" height="34" slotId="7" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="111" height="34" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.FatigueSource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="43" y="2" width="65" height="30">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="43" y="2" width="65" height="30">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF" weight="BOLD">--</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="52" y="253" width="362" height="31" slotId="3" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="362" height="31" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.CardioSource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="3" y="0" width="146" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#C4D6CC" weight="BOLD">CARDIO</Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="0" width="209" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#74E0AE" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="3" y="0" width="146" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#C4D6CC" weight="BOLD">CARDIO</Font>
+              </Text>
+            </PartText>
+            <PartText x="150" y="0" width="209" height="31">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="19" color="#7A8580" weight="BOLD">NO DATA</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="320" y="249" width="111" height="34" slotId="8" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="111" height="34" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.CardioSource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="43" y="2" width="65" height="30">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="43" y="2" width="65" height="30">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="16" color="#FFFFFF" weight="BOLD">--</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <DigitalClock x="151" y="191" width="166" height="53">
+          <TimeText x="0" y="0" width="166" height="53" format="hh:mm" hourFormat="24">
+            <Font family="SYNC_TO_DEVICE" size="49" color="#FFFFFF" />
+          </TimeText>
+        </DigitalClock>
+        <PartText y="245" width="156" height="22" x="155">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Text ellipsis="TRUE">
+            <Font color="#E7EDF3" family="SYNC_TO_DEVICE" size="17" weight="BOLD">
+              <Template>%s, %d %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /><Parameter expression="[MONTH_S]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartText y="250" width="100" height="20" x="45">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Text ellipsis="TRUE">
+            <Font color="#D5E8E1" family="SYNC_TO_DEVICE" size="15" weight="BOLD">
+              <Template>%s<Parameter expression="[HEART_RATE] &gt; 0 ? &quot;BPM&quot; : &quot;LAST HR&quot;" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartText y="216" width="100" height="37" x="45">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0" />
+          <Text ellipsis="TRUE">
+            <Font color="#FFFFFF" family="SYNC_TO_DEVICE" size="36" weight="BOLD">
+              <Template>%s<Parameter expression="[HEART_RATE] &gt; 0 ? numberFormat(&quot;0&quot;,[HEART_RATE]) : &quot;--&quot;" /></Template>
+            </Font>
+          </Text>
+          <Launch target="HEALTH_HEART_RATE" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="92" y="287" width="282" height="20">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="16" color="#B87CFF" weight="BOLD">SPOTIFY</Font>
+          </Text>
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaPanelActivity" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="94" y="290" width="61" height="48">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="16" color="#00000000" weight="BOLD">
+            </Font>
+          </Text>
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaPanelActivity" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <ComplicationSlot x="83" y="287" width="300" height="55" slotId="4" supportedTypes="LONG_TEXT EMPTY" isCustomizable="FALSE">
+      <BoundingBox x="0" y="0" width="300" height="55" />
+      <DefaultProviderPolicy primaryProvider="ie.cataphract.tracker/ie.cataphract.tracker.SpotifyTitleSource" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+      <Complication type="LONG_TEXT">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="0" y="20" width="300" height="24">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="18" color="#74E0AE" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="87" y="4" width="193" height="25">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF" weight="BOLD">
+                  <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+            <PartText x="87" y="29" width="193" height="22">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="17" color="#D8DADE">
+                  <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="0" y="20" width="300" height="24">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE">
+                <Font family="SYNC_TO_DEVICE" size="18" color="#7A8580" weight="BOLD">OPEN</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+        <Condition>
+          <Expressions>
+            <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+          </Expressions>
+          <Compare expression="neon">
+            <PartText x="87" y="4" width="193" height="25">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFF" weight="BOLD">OPEN</Font>
+              </Text>
+            </PartText>
+            <PartText x="87" y="29" width="193" height="22">
+              <Variant mode="AMBIENT" target="alpha" value="0" />
+              <Text ellipsis="TRUE" maxLines="1">
+                <Font family="SYNC_TO_DEVICE" size="17" color="#D8DADE">Tap to open</Font>
+              </Text>
+            </PartText>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartImage y="334" width="104" height="54" x="68">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Image resource="media_prev" />
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaPrevious" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartImage y="350" width="86" height="54" x="105">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Image resource="media_prev_neon" />
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaPrevious" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartImage y="334" width="104" height="54" x="181">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Image resource="media_pause" />
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaToggle" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartImage y="350" width="86" height="54" x="192">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Image resource="media_pause_neon" />
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaToggle" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartImage y="334" width="104" height="54" x="294">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Image resource="media_next" />
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaNext" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartImage y="350" width="86" height="54" x="279">
+          <Variant value="0" target="alpha" mode="AMBIENT" />
+          <Image resource="media_next_neon" />
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.MediaNext" />
+        </PartImage>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="103" y="395" width="126" height="36">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="19" color="#74E0AE" weight="BOLD">OPENGYM</Font>
+          </Text>
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.OpenGymShortcut" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="111" y="407" width="112" height="27">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="17" color="#74E0AE" weight="BOLD">OPENGYM</Font>
+          </Text>
+          <Launch target="ie.cataphract.tracker/ie.cataphract.tracker.OpenGymShortcut" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="237" y="395" width="126" height="36">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="19" color="#B87CFF" weight="BOLD">INTEL</Font>
+          </Text>
+          <Launch target="ie.cataphract.intelligence/ie.cataphract.intelligence.Dashboard" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="243" y="407" width="112" height="27">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="17" color="#B87CFF" weight="BOLD">INTEL</Font>
+          </Text>
+          <Launch target="ie.cataphract.intelligence/ie.cataphract.intelligence.Dashboard" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] != "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="177" y="431" width="112" height="20">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="15" color="#74E0AE" weight="BOLD">
+              <Template>BAT %d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+            </Font>
+          </Text>
+          <Launch target="BATTERY_STATUS" />
+        </PartText>
+      </Compare>
+    </Condition>
+    <Condition>
+      <Expressions>
+        <Expression name="neon">[CONFIGURATION.glass_style] == "4"</Expression>
+      </Expressions>
+      <Compare expression="neon">
+        <PartText x="165" y="267" width="136" height="17">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <Text>
+            <Font family="SYNC_TO_DEVICE" size="12" color="#A4B5AF" weight="BOLD">
+              <Template>BAT %d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+            </Font>
+          </Text>
+          <Launch target="BATTERY_STATUS" />
+        </PartText>
+      </Compare>
+    </Condition>
+  </Scene>
+</WatchFace>

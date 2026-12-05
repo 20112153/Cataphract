@@ -1,0 +1,58 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="android.permission.health.READ_NUTRITION"/>
+ <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
+ <uses-permission android:name="android.permission.health.READ_BODY_FAT"/>
+ <uses-permission android:name="android.permission.health.READ_LEAN_BODY_MASS"/>
+ <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY"/>
+ <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"/>
+ <queries>
+  <package android:name="com.myfitnesspal.android"/>
+  <package android:name="com.google.android.gm"/>
+  <package android:name="com.fitbit.FitbitMobile"/>
+  <package android:name="com.renpho.health"/>
+  <package android:name="com.qingniu.renpho"/>
+  <package android:name="ch.duartesantos.opengym"/>
+ </queries>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <application android:label="Cataphract Phone" android:theme="@style/CataphractTheme" android:icon="@drawable/phoenix_mark" android:allowBackup="false">
+  <activity android:name=".HealthPrivacyActivity" android:exported="true">
+   <intent-filter><action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/></intent-filter>
+  </activity>
+  <activity-alias android:name=".ViewPermissionUsageActivity" android:targetActivity=".HealthPrivacyActivity" android:exported="true" android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+   <intent-filter><action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/><category android:name="android.intent.category.HEALTH_PERMISSIONS"/></intent-filter>
+  </activity-alias>
+  <service android:name=".SourceSyncJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <receiver android:name=".SourceSyncBootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+  <activity android:name=".BridgeWizardActivity" android:exported="false"/>
+  <activity android:name=".FreshExportsActivity" android:exported="false"/>
+  <activity android:name=".ExportShareActivity" android:label="Import fitness export into Cataphract" android:exported="true">
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="text/csv"/>
+    <data android:mimeType="application/csv"/>
+    <data android:mimeType="application/zip"/>
+    <data android:mimeType="application/x-zip-compressed"/>
+    <data android:mimeType="application/octet-stream"/>
+    <data android:mimeType="text/plain"/>
+   </intent-filter>
+  </activity>
+  <activity android:name=".RelayConsoleActivity" android:exported="false"/>
+  <activity android:name=".RelayWorkspaceActivity" android:exported="false"/>
+  <activity android:name=".RelayActivity" android:exported="false"/>
+  <activity android:name=".AnomalyActivity" android:exported="false"/>
+  <service android:name=".AnomalyJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name=".AnomalyListener" android:exported="true"><intent-filter><action android:name="com.google.android.gms.wearable.DATA_CHANGED"/><data android:scheme="wear" android:host="*" android:path="/cataphract/anomaly/v1"/></intent-filter></service>
+  <receiver android:name=".AnomalyBootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+  <activity android:name=".PhoneActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ <service android:name=".OpenGymJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+   <service android:name=".SpotifyRemoteListener" android:exported="true"><intent-filter><action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/><data android:scheme="wear" android:host="*" android:path="/cataphract/spotify/command/v1"/></intent-filter></service>
+   <service android:name=".SpotifyListener" android:label="Cataphract Spotify monitoring" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:exported="true">
+   <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+  </service>
+  <receiver android:name=".SpotifyBootReceiver" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+  </receiver>
+ </application>
+</manifest>

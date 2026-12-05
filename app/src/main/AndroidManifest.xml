@@ -1,0 +1,71 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+ <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
+ <permission android:name="ie.cataphract.tracker.permission.FITNESS_INTELLIGENCE" android:protectionLevel="signature"/>
+ <uses-permission android:name="ie.cataphract.tracker.permission.FITNESS_INTELLIGENCE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH"/>
+ <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+ <!-- Granted explicitly through ADB on supported watches; not granted to ordinary apps. -->
+ <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions"/>
+ <uses-permission android:name="android.permission.BODY_SENSORS"/>
+ <uses-permission android:name="android.permission.BODY_SENSORS_BACKGROUND"/>
+ <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <!-- Optional development permission, explicitly granted via ADB for read-only BatteryStats diagnostics. -->
+ <uses-permission android:name="android.permission.DUMP" tools:ignore="ProtectedPermissions"/>
+ <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
+ <queries>
+ <package android:name="com.google.android.wearable.healthservices"/>
+ <package android:name="com.google.android.gms"/>
+ <package android:name="com.google.android.gsf"/>
+ <package android:name="com.xiaomi.wearos.sysui"/>
+ <package android:name="com.android.vending"/>
+ <package android:name="com.google.wear.watchface.runtime"/>
+ <package android:name="com.xiaomi.wear.fitness"/>
+ <package android:name="ch.duartesantos.opengym"/>
+ <package android:name="ie.cataphract.face"/>
+ <package android:name="ie.cataphract.intelligence"/>
+ <package android:name="com.spotify.music"/>
+ </queries>
+ <application android:label="System Cataphract" android:theme="@style/AppTheme" android:allowBackup="false">
+  <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+  <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+  <activity android:name=".FitnessLab" android:exported="true" android:permission="ie.cataphract.tracker.permission.FITNESS_INTELLIGENCE"/>
+  <provider android:name=".IntelligenceProvider" android:authorities="ie.cataphract.tracker.intelligence" android:exported="true" android:permission="ie.cataphract.tracker.permission.FITNESS_INTELLIGENCE"/>
+  <receiver android:name=".SentinelBoot" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+  <service android:name=".SleepMotionService" android:exported="false" android:foregroundServiceType="health"/>
+  <service android:name=".WatchPullJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name=".WatchPullListener" android:exported="true"><intent-filter><action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/><data android:scheme="wear" android:host="*" android:path="/cataphract/export/request/v1"/></intent-filter></service>
+  <service android:name=".MonitorJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true"/>
+  <service android:name=".PassiveDataService" android:permission="com.google.android.wearable.healthservices.permission.PASSIVE_DATA_BINDING" android:exported="true"/>
+  <activity android:name=".OpenGymShortcut" android:exported="true"/>
+  <service android:name=".HeartSource" android:label="Cataphract HR" android:exported="true" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER"><intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter><meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LONG_TEXT"/><meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="300"/></service>
+  <service android:name=".RecoverySource" android:label="Cataphract Recovery" android:exported="true" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+   <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+   <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LONG_TEXT"/>
+   <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="900"/>
+  </service>
+  <service android:name=".FatigueSource" android:label="Cataphract Fatigue" android:exported="true" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+   <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+   <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LONG_TEXT"/>
+   <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="900"/>
+  </service>
+  <service android:name=".CardioSource" android:label="Cataphract Cardio" android:exported="true" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+   <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+   <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LONG_TEXT"/>
+   <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="900"/>
+  </service>
+  <service android:name=".SpotifyTitleSource" android:label="Cataphract SpotifyTitle" android:exported="true" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+   <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+   <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LONG_TEXT"/>
+   <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="300"/>
+  </service>
+  <service android:name=".SpotifyPhoneListener" android:exported="true"><intent-filter><action android:name="com.google.android.gms.wearable.DATA_CHANGED"/><data android:scheme="wear" android:host="*" android:path="/cataphract/spotify/state/v1"/></intent-filter><intent-filter><action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/><data android:scheme="wear" android:host="*" android:path="/cataphract/spotify/ack/v1"/></intent-filter></service>
+  <service android:name=".SpotifySessionAccess" android:label="Cataphract Spotify controls" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
+  <activity android:name=".MediaPanelActivity" android:exported="true"/>
+  <activity android:name=".MediaCommandActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+  <activity-alias android:name=".MediaPrevious" android:targetActivity=".MediaCommandActivity" android:exported="true"/>
+  <activity-alias android:name=".MediaToggle" android:targetActivity=".MediaCommandActivity" android:exported="true"/>
+  <activity-alias android:name=".MediaNext" android:targetActivity=".MediaCommandActivity" android:exported="true"/>
+ </application>
+</manifest>
